@@ -1,0 +1,324 @@
+/* Poyraz Vinç Platformu - Modern CSS Stilleri */
+
+/* Renk Paleti Tanımlaması */
+:root {
+    /* Turuncu/Sarı Tonları (Güç ve Enerji) */
+    --primary-orange: #FF8C00;      /* Koyu Turuncu */
+    --primary-orange-light: #FFA500; /* Turuncu */
+    --primary-orange-lighter: #FFB84D; /* Açık Turuncu */
+    --accent-yellow: #FFC107;        /* Sarı Aksent */
+    --accent-yellow-light: #FFD54F;  /* Açık Sarı */
+
+    /* Koyu Gri/Antrasit (Profesyonellik) */
+    --dark-gray: #1F2937;            /* Koyu Gri */
+    --dark-gray-light: #374151;      /* Açık Koyu Gri */
+    --dark-gray-lighter: #4B5563;    /* Daha Açık Koyu Gri */
+    --gray-neutral: #6B7280;         /* Nötr Gri */
+
+    /* Beyaz ve Açık Tonlar (Temizlik) */
+    --white: #FFFFFF;
+    --light-bg: #F9FAFB;
+    --light-bg-secondary: #F3F4F6;
+
+    /* Ek Renkler */
+    --success-green: #10B981;
+    --warning-red: #EF4444;
+    --info-blue: #3B82F6;
+}
+
+/* Smooth scrolling için HTML */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Navbar geçiş efektleri */
+#navigation {
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover efektleri için özel animasyonlar */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Gradient text efekti */
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary-orange), var(--accent-yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-orange), var(--accent-yellow));
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--primary-orange-light), var(--accent-yellow-light));
+}
+
+/* Loading animasyonu */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Pulse animasyonu */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Floating animasyonu */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Gradient border efekti */
+.gradient-border {
+    position: relative;
+    background: var(--white);
+    border-radius: 1rem;
+}
+
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--primary-orange), var(--accent-yellow));
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
+
+/* Form input focus efektleri */
+input:focus, textarea:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: var(--primary-orange);
+    border-color: transparent;
+}
+
+/* Button hover efektleri */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-light));
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-orange-light), var(--accent-yellow));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(255, 140, 0, 0.4);
+}
+
+/* Card hover efektleri */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Testimonial card özel stili */
+.testimonial-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(249, 250, 251, 0.95));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 140, 0, 0.15);
+}
+
+/* Team member card özel stili */
+.team-card {
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.team-card:hover .team-avatar {
+    transform: scale(1.1);
+}
+
+.team-avatar {
+    transition: transform 0.3s ease;
+}
+
+/* Service card özel stili */
+.service-card {
+    background: linear-gradient(135deg, var(--white), var(--light-bg));
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    background: linear-gradient(135deg, var(--white), var(--light-bg-secondary));
+    border-color: var(--primary-orange);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(255, 140, 0, 0.15);
+}
+
+/* Statistics counter animasyonu */
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-number {
+    animation: countUp 0.8s ease forwards;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+        line-height: 1.2;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.125rem;
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
+    }
+    
+    .card {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .bg-gradient-to-br,
+    .bg-gradient-to-r {
+        background: white !important;
+    }
+}
+
+/* Dark mode support (future enhancement) */
+@media (prefers-color-scheme: dark) {
+    /* Dark mode styles can be added here */
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .text-gray-600 {
+        color: #000000 !important;
+    }
+    
+    .text-blue-600 {
+        color: #0000ff !important;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Focus visible support */
+.focus-visible:focus {
+    outline: 2px solid var(--primary-orange);
+    outline-offset: 2px;
+}
+
+/* Custom utilities */
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.backdrop-blur-custom {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Loading state */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--primary-orange);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
